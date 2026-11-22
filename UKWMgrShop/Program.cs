@@ -8,6 +8,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<FilmsContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("LocalDB")));
 
+builder.Services.AddSession();
+
 
 var app = builder.Build();
 
@@ -25,6 +27,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+
+app.UseSession();
 
 
 app.MapControllerRoute(
