@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Category>
+﻿
 
 
 <!DOCTYPE html>
@@ -86,14 +86,9 @@
                     </a>
                 </li>
                 
-                @foreach (var category in Model)
-                {
-                <li class="nav-item">
-                        <a class="nav-link" href="@Url.Action("FilmsList", "Films", new { categoryName = @category.Name })" data-category="electronics">
-                        @category.Name
-                    </a>
-                </li>
-                }
+                @(await Component.InvokeAsync("Menu"))
+
+               
             </ul>
         </div>
     </nav>
@@ -109,52 +104,7 @@
         <p class="mb-0">&copy; 2026 MyShop – Wszystkie prawa zastrzeżone</p>
     </footer>
 
-    <!-- JavaScript -->
-    <script>
-        // Filtrowanie produktów według kategorii
-        const categoryLinks = document.querySelectorAll(
-            '.category-nav .nav-link'
-        );
-
-        const products = document.querySelectorAll('.product');
-
-        categoryLinks.forEach(link => {
-            link.addEventListener('click', function(event) {
-                event.preventDefault();
-
-                const category = this.dataset.category;
-
-                // Zmiana aktywnej kategorii
-                categoryLinks.forEach(item =>
-                    item.classList.remove('active')
-                );
-
-                this.classList.add('active');
-
-                // Filtrowanie kart
-                products.forEach(product => {
-                    if (category === 'all' ||
-                        product.dataset.category === category) {
-                        product.style.display = '';
-                    } else {
-                        product.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        // Prosty licznik koszyka
-        let cartCount = 0;
-
-        document.querySelectorAll('.add-to-cart').forEach(button => {
-            button.addEventListener('click', function() {
-                cartCount++;
-
-                document.getElementById('cart-count').textContent =
-                    cartCount;
-            });
-        });
-    </script>
+   
 
 </body>
 </html>
