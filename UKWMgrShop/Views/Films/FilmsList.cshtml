@@ -19,7 +19,7 @@
                     </p>
                     <p class="product-price">@film.Price zł</p>
                     <button class="btn btn-primary w-100 add-to-cart">
-                        Dodaj do koszyka
+                        <a href="@Url.Action("AddToCart", "Cart", new { id = film.Id })" style="text-decoration:none;">Dodaj do koszyka</a>
                     </button>
                 </div>
             </div>

@@ -1,0 +1,85 @@
+﻿@model IEnumerable<CartItem>
+
+@section Styles {
+    body {
+            background-color: #f8f9fa;
+        }
+
+        .cart-container {
+            max-width: 720px;
+            margin: 3rem auto;
+        }
+
+        .cart-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .cart-item {
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .cart-item:hover {
+            background-color: #fcfcfc;
+        }
+
+        .btn-remove {
+            color: #adb5bd;
+            background: transparent;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            transition: color 0.15s ease-in-out;
+        }
+
+        .btn-remove:hover {
+            color: #dc3545;
+        }
+
+        .cart-summary {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+}
+
+
+<div class="container cart-container">
+    <div class="cart-card">
+        <!-- Nagłówek -->
+        <div class="p-4 border-bottom">
+            <h4 class="mb-0 fw-semibold">Twój koszyk</h4>
+        </div>
+
+        <!-- Lista produktów -->
+        <ul class="list-group list-group-flush">
+
+            @foreach (var cartItem in Model)
+            {
+                
+            <!-- Produkt 1 -->
+            <li class="list-group-item cart-item p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-1 fw-semibold">@cartItem.Film.Title</h6>
+                    <small class="text-muted">Ilość: @cartItem.Quantity szt.</small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="fw-semibold">@cartItem.Value zł</span>
+                    <button type="button" class="btn-remove" title="Usuń produkt" aria-label="Usuń produkt">
+                        <a href="@Url.Action("RemoveFromCart","Cart", new {id = cartItem.Film.Id })">Usuń</a>
+                    </button>
+                </div>
+            </li>
+            }
+
+          
+
+        <!-- Podsumowanie -->
+        <div class="cart-summary p-4 d-flex justify-content-between align-items-center">
+            <span class="fs-5 text-muted">Suma do zapłaty:</span>
+            <span class="fs-4 fw-bold text-dark">@ViewBag.total zł</span>
+        </div>
+    </div>
+</div>

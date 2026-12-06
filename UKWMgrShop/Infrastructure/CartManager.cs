@@ -6,7 +6,31 @@ namespace UKWMgrShop.Infrastructure
     {
         public void AddToCart(ISession session, int filmId, FilmsContext db)
         {
-            throw new NotImplementedException();
+            var cart = GetItems(session);
+            var thisFilm = cart.Find(f => f.Film.Id == filmId);
+
+            if(thisFilm != null)
+            {
+                thisFilm.Quantity++;
+                thisFilm.Value = thisFilm.Value*thisFilm.Quantity;
+            }
+            else
+            {
+                var newCartItem = db.Films.Where(f => f.Id == filmId).SingleOrDefault();
+
+                if(newCartItem != null)
+                {
+                var cartItem = new CartItem
+                {
+                    Film = newCartItem,
+                    Quantity = 1,
+                    Value = newCartItem.Price
+                };
+                    cart.Add(cartItem);
+                }
+            }
+
+            SessionHelper.SetCart(session, Consts.CartSessionKey, cart);
         }
 
         public int GetCartQuantity(ISession session)
@@ -34,7 +58,29 @@ namespace UKWMgrShop.Infrastructure
 
         public int RemoveFromCart(ISession session, int filmId)
         {
-            throw new NotImplementedException();
+            var cart = GetItems(session);
+
+            var thisFilm = cart.Find(f => f.Film.Id == filmId);
+
+            int quantity = 0;
+
+            if (thisFilm == null) return quantity;
+            
+            if(thisFilm.Quantity > 1)
+            {
+                thisFilm.Quantity--;
+                thisFilm.Value -= thisFilm.Film.Price;
+
+                quantity = thisFilm.Quantity;
+            }
+            else
+            {
+                cart.Remove(thisFilm);
+            }
+
+            SessionHelper.SetCart(session, Consts.CartSessionKey, cart);
+
+            return quantity;
         }
     }
 }
