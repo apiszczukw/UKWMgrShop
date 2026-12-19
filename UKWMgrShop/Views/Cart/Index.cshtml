@@ -60,15 +60,15 @@
             {
                 
             <!-- Produkt 1 -->
-            <li class="list-group-item cart-item p-4 d-flex justify-content-between align-items-center">
+            <li id="cartItem-@cartItem.Film.Id" class="list-group-item cart-item p-4 d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="mb-1 fw-semibold">@cartItem.Film.Title</h6>
-                    <small class="text-muted">Ilość: @cartItem.Quantity szt.</small>
+                        <small class="text-muted">Ilość: <span id="quantity-@cartItem.Film.Id">@cartItem.Quantity</span> szt.</small>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <span class="fw-semibold">@cartItem.Value zł</span>
-                    <button type="button" class="btn-remove" title="Usuń produkt" aria-label="Usuń produkt">
-                        <a href="@Url.Action("RemoveFromCart","Cart", new {id = cartItem.Film.Id })">Usuń</a>
+                    <span class="fw-semibold" id="value-@cartItem.Film.Id">@cartItem.Value zł</span>
+                    <button type="button" class="btn-remove trash" data-id="@cartItem.Film.Id" title="Usuń produkt" aria-label="Usuń produkt">
+                        Usuń
                     </button>
                 </div>
             </li>
@@ -79,7 +79,39 @@
         <!-- Podsumowanie -->
         <div class="cart-summary p-4 d-flex justify-content-between align-items-center">
             <span class="fs-5 text-muted">Suma do zapłaty:</span>
-            <span class="fs-4 fw-bold text-dark">@ViewBag.total zł</span>
+            <span id="total" class="fs-4 fw-bold text-dark">@ViewBag.total zł</span>
         </div>
     </div>
 </div>
+
+
+
+
+@section Scripts
+{
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        $(".trash").click(function ()
+        {
+            var idCartItem = $(this).data('id');
+
+            if(idCartItem != '')
+            {
+                $.post("/Cart/RemoveFromCart", { "id" : idCartItem }, function (response) 
+                {
+                    if(response.itemQuantity == 0)
+                    {
+                        $("#cartItem-" + response.itemId).fadeOut("slow", function () { $(this).remove(); });
+                    }
+                    else 
+                    {
+                        $("#quantity-" + response.itemId).text(response.itemQuantity);
+                        $("#value-" + response.itemId).text(response.itemValue + " zł");
+                    }
+
+                    $("#total").text(response.cartValue + " zł");
+                });
+            }
+        });
+    </script>
+}

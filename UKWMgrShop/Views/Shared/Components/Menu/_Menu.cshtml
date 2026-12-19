@@ -1,10 +1,41 @@
 ﻿@model IEnumerable<Category>
 
-@foreach (var category in Model)
-{
-    <li class="nav-item">
-        <a class="nav-link" href="@Url.Action("FilmsList", "Films", new { categoryName = @category.Name })" data-category="electronics">
-            @category.Name
-        </a>
-    </li>
-}
+
+<!-- Nagłówek -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">MyShop</a>
+
+        <div style="cursor:pointer;" class="text-white" onclick="location.href='@Url.Action("Index","Cart")'">
+            🛒 Koszyk (@ViewBag.CartQuantity)
+        </div>
+    </div>
+</nav>
+
+<!-- Kategorie produktów -->
+<nav class="category-nav">
+    <div class="container">
+        <ul class="nav justify-content-center py-2">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" data-category="all">
+                    Wszystkie
+                </a>
+            </li>
+
+
+            @foreach (var category in Model)
+            {
+                <li class="nav-item">
+                    <a class="nav-link" href="@Url.Action("FilmsList", "Films", new { categoryName = @category.Name })" data-category="electronics">
+                        @category.Name
+                    </a>
+                </li>
+            }
+
+        </ul>
+    </div>
+</nav>
+
+
+
+

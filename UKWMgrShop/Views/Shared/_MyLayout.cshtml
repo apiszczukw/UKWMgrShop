@@ -1,6 +1,4 @@
 ﻿
-
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -68,39 +66,11 @@
 </head>
 
 <body>
-
-    <!-- Nagłówek -->
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">MyShop</a>
-
-            <div class="text-white">
-                🛒 Koszyk (<span id="cart-count">0</span>)
-            </div>
-        </div>
-    </nav>
-
-    <!-- Kategorie produktów -->
-    <nav class="category-nav">
-        <div class="container">
-            <ul class="nav justify-content-center py-2">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#" data-category="all">
-                        Wszystkie
-                    </a>
-                </li>
-                
-                @(await Component.InvokeAsync("Menu"))
-
-               
-            </ul>
-        </div>
-    </nav>
-
+    @(await Component.InvokeAsync("Menu"))
+  
     <!-- Lista produktów -->
     <main class="container py-5">
         @RenderBody()
-       
     </main>
 
     <!-- Stopka -->
@@ -108,7 +78,7 @@
         <p class="mb-0">&copy; 2026 MyShop – Wszystkie prawa zastrzeżone</p>
     </footer>
 
-   
 
+    @RenderSection("Scripts",false)
 </body>
 </html>
